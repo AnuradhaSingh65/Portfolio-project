@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anuradha Singh — Animated Developer Portfolio</title>
+  <style>
+    /* ====== Reset & base ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:#06070a;
+      color:#c9d1d9;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* ====== Page layout ====== */
+    .wrap{max-width:1100px;margin:36px auto;padding:28px}
+    header.hero{position:relative;padding:48px;border-radius:14px;overflow:hidden;border:1px solid rgba(88,166,255,0.06)}
+
+    /* animated gradient background blobs */
+    .hero-bg{
+      position:absolute;inset:0;z-index:0;pointer-events:none;
+      background:linear-gradient(135deg, rgba(88,166,255,0.06), rgba(92,255,209,0.02));
+    }
+    .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.55;mix-blend-mode:screen;animation:blobMove 12s infinite ease-in-out}
+    .blob.b1{width:420px;height:420px;background:linear-gradient(90deg,#0f62fe,#7dd3fc);left:-10%;top:-20%;animation-duration:14s}
+    .blob.b2{width:300px;height:300px;background:linear-gradient(90deg,#6ee7b7,#34d399);right:-10%;top:10%;animation-duration:18s}
+    .blob.b3{width:240px;height:240px;background:linear-gradient(90deg,#a78bfa,#c084fc);left:30%;bottom:-12%;animation-duration:16s}
+
+    @keyframes blobMove{
+      0%{transform:translateY(0) scale(1)}
+      50%{transform:translateY(18px) scale(1.06)}
+      100%{transform:translateY(0) scale(1)}
+    }
+
+    /* hero content */
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center}
+    .hero-left h1{font-size:32px;color:#58a6ff;margin-bottom:8px}
+    .subtitle{color:#8b949e;font-size:15px;margin-bottom:18px;min-height:22px}
+
+    /* typewriter effect */
+    .typewrite{display:inline-block;border-right:2px solid rgba(201,209,217,0.15);padding-right:6px;white-space:nowrap;overflow:hidden}
+
+    /* code card on right */
+    .code-card{background:#0b1116;border-radius:10px;padding:18px;border:1px solid rgba(88,166,255,0.06);box-shadow:0 8px 30px rgba(2,6,23,0.6);font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;color:#9fb4d8}
+    .code-line{opacity:0.9;font-size:13px}
+    .code-line .kw{color:#58a6ff}
+    .code-line .name{color:#7ee787}
+
+    /* animated tilt project cards */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:18px;border-radius:10px;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .project:hover{transform:translateY(-10px) rotateX(4deg) rotateY(6deg);box-shadow:0 18px 40px rgba(2,6,23,0.7)}
+    .project h3{color:#58a6ff;margin-bottom:8px}
+    .project p{color:#9aa6b2;font-size:14px}
+
+    /* animated skill bars */
+    .skills{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap}
+    .skill{flex:1 1 220px;background:#071018;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .skill .label{font-size:13px;color:#9aa6b2;margin-bottom:6px}
+    .bar{height:8px;background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#58a6ff,#7ee787);border-radius:999px;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+
+    /* timeline/experience */
+    .timeline{margin-top:28px;border-left:2px dashed rgba(255,255,255,0.04);padding-left:18px}
+    .when{color:#8b949e;font-size:13px}
+    .role{color:#c9d1d9;font-weight:600}
+
+    /* footer/contact */
+    footer{margin-top:36px;padding:18px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;background:#05070a;color:#c9d1d9}
+    .contacts a{color:#58a6ff;text-decoration:none;margin-right:16px}
+
+    /* responsive */
+    @media (max-width:980px){.hero-grid{grid-template-columns:1fr 1fr}.projects{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:680px){.wrap{padding:14px}.hero-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.code-card{order:3}}
+
+    /* scroll reveal helpers */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    /* small utilities */
+    .muted{color:#8b949e}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:#0b1220;color:#cfe9ff;text-decoration:none;border:1px solid rgba(88,166,255,0.08)}
+
+    /* simple responsive image placeholder */
+    .profile-img{width:140px;height:140px;border-radius:50%;border:3px solid #30363d;object-fit:cover;margin-bottom:18px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <!-- profile image: replace src with your uploaded image path -->
+          <img class="profile-img" src="img7.jpg" alt="Profile Image" />
+
+          <h1>Hi, I'm <span style="color:#7ee787">Anuradha Singh</span></h1>
+
+          <!-- subtitle with typewriter element (ensures .typewrite exists) -->
+          <div class="subtitle">I'm a <span class="typewrite" data-words='["Full-Stack Developer","Frontend Developer","Problem Solver","Learner"]' data-wait="2000"></span></div>
+
+          <p class="muted">I am a motivated and detail-oriented Full Stack Developer with a strong foundation in HTML, CSS, JavaScript, and React, along with practical experience in frontend development, responsive UI design, and SQL databases. I have completed my BCA from Deen Dayal Upadhyay Gorakhpur University and a comprehensive Full Stack development course from Apna College, where I gained hands-on experience in building web applications and enhancing problem-solving skills.</p>
+
+          <div style="margin-top:18px">
+            <a class="btn" href="#projects">See Projects</a>
+            <a class="btn" href="#contact" style="margin-left:8px;background:transparent;border:1px solid rgba(126,231,135,0.12);color:#7ee787">Contact Me</a>
+            <a href="Anu resume.pdf.pdf" target="_blank" 
+   style="padding:10px 18px;background:#3cb7ff;color:#000;border-radius:8px;
+          font-weight:600;text-decoration:none;">
+    Download Resume
+</a>
+
+          </div>
+
+          <div class="skills reveal" style="margin-top:20px">
+            <div class="skill">
+              <div class="label">HTML & CSS</div>
+              <div class="bar"><i data-width="95%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label">JavaScript / React</div>
+              <div class="bar"><i data-width="88%"></i></div>
+            </div>
+            <div class="skill">
+              <div class="label">Node / SQL</div>
+              <div class="bar"><i data-width="75%"></i></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="code-card reveal">
+          <div class="code-line"><span class="kw">const</span> <span class="name">anuradha</span> <span class="kw">=</span> <span class="name">{</span></div>
+          <div class="code-line">  <span class="kw">name</span>: <span class="name">"Anuradha Singh"</span>,</div>
+          <div class="code-line">  <span class="kw">role</span>: <span class="name">"Full-Stack Developer"</span>,</div>
+          <div class="code-line">  <span class="kw">skills</span>: <span class="name">["HTML","CSS","JS","React","SQL"]</span></div>
+          <div class="code-line">};</div>
+        </div>
+      </div>
+
+      <div class="projects reveal" id="projects">
+        <div class="project">
+          <h3>Portfolio Website</h3>
+          <p>Responsive, animated portfolio built with HTML, CSS & JS. Includes accessible components and mobile-first design.</p>
+        </div>
+        <div class="project">
+          <h3>Landing Page</h3>
+          <p>High-conversion product landing page with smooth animations and semantic structure.</p>
+        </div>
+        <div class="project">
+          <h3>Stock Trading Platform</h3>
+          <p>Worked on the frontend development of a dynamic stock trading platform, focusing on creating a responsive and user-friendly interface. Implemented interactive components such as real-time stock charts, portfolio dashboards, and order forms using HTML, CSS, JavaScript and React. Ensured seamless navigation, efficient data rendering, and modern UI design to provide users with an intuitive trading experience</p>
+        </div>
+      </div>
+
+      <div class="card timeline reveal" style="margin-top:28px">
+        <h2 style="color:#58a6ff">Experience & Education</h2>
+        <div style="display:flex;gap:18px;flex-direction:column;margin-top:12px">
+          <div>
+            <div class="when">2024 — Web Development Intern @ Cognifyz Technologies</div>
+            <div class="role">Frontend intern — worked on responsive UI and real project tasks</div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="when">2022-2025 — BCA, Deen Dayal Upadhyay Gorakhpur University</div>
+            <div class="role">Graduated with practical projects and web development coursework</div>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <footer id="contact">
+      <div>
+        <div style="font-weight:600;color:#cfe9ff">Contact</div>
+        <div class="muted" style="margin-top:6px">I'm open to internships and frontend roles — feel free to reach out.</div>
+      </div>
+      <div class="contacts">
+        <a href="tel:+919919124489">📞 +91 9919124489</a>
+        <a href="mailto:anuradhasingh75928@gmail.com">📧 anuradhasingh75928@gmail.com</a>
+        <br> 
+        <a href="https://www.linkedin.com/in/anuradha-singh-110049289" target="_blank">LinkedIn</a>||
+        <a href="https://www.hackerrank.com/profile/anuradhasingh751" target="_blank">HackerRank</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ====== Typewriter (simple) ====== */
+    class TypeWriter {
+      constructor(el, words, wait=2000){
+        this.el = el; this.words = words; this.txt = '';
+        this.wordIndex = 0; this.wait = parseInt(wait,10); this.isDeleting = false; this.type();
+      }
+      type(){
+        const current = this.wordIndex % this.words.length;
+        const full = this.words[current];
+        if(this.isDeleting){ this.txt = full.substring(0, this.txt.length - 1); }
+        else { this.txt = full.substring(0, this.txt.length + 1); }
+        this.el.innerHTML = `<span>${this.txt}</span>`;
+        let typeSpeed = 120;
+        if(this.isDeleting) typeSpeed /= 2;
+        if(!this.isDeleting && this.txt === full){ typeSpeed = this.wait; this.isDeleting = true; }
+        else if(this.isDeleting && this.txt === ''){ this.isDeleting = false; this.wordIndex++; typeSpeed = 400; }
+        setTimeout(()=> this.type(), typeSpeed);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const tw = document.querySelector('.typewrite');
+      if(tw){
+        try{
+          const words = JSON.parse(tw.getAttribute('data-words') || '[]');
+          const wait = tw.getAttribute('data-wait') || 2000;
+          if(words.length) new TypeWriter(tw, words, wait);
+        }catch(err){
+          console.warn('Typewriter init failed:', err);
+        }
+      }
+
+      /* reveal on scroll */
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+      },{threshold:0.15});
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      /* animate skill bars when visible */
+      const bars = document.querySelectorAll('.bar > i');
+      const barObserver = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ const i = e.target; const w = i.getAttribute('data-width'); i.style.width = w; }
+        })
+      },{threshold:0.2});
+      bars.forEach(b=>barObserver.observe(b));
+
+      /* small parallax on mouse for project tilt */
+      const projects = document.querySelectorAll('.project');
+      projects.forEach(card =>{
+        card.addEventListener('mousemove', (e)=>{
+          const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+          const px = (x / rect.width - 0.5) * 10; const py = (y / rect.height - 0.5) * -8;
+          card.style.transform = `translateY(-6px) rotateX(${py}deg) rotateY(${px}deg)`;
+        });
+        card.addEventListener('mouseleave', ()=>{ card.style.transform = '' });
+      });
+    });
+  </script>
+</body>
+</html>
+
+       
